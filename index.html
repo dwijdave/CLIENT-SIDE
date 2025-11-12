@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ElevateX — Premium Laptops</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { transition: background-color .3s ease, color .3s ease; }
+    .prod-img { height: 10rem; object-fit: cover; }
+    ::-webkit-scrollbar { height: 10px; width: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,.1); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 bg-white border-b border-gray-200 z-40">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-sky-600">ElevateX</h1>
+      <nav class="space-x-6 hidden md:block">
+        <button class="nav-btn hover:text-sky-600" data-target="home">Home</button>
+        <button class="nav-btn hover:text-sky-600" data-target="shop">Shop</button>
+        <button class="nav-btn hover:text-sky-600" data-target="about">About</button>
+        <button class="nav-btn hover:text-sky-600" data-target="help">Help</button>
+      </nav>
+      <div class="flex items-center gap-4">
+        <input id="global-search" placeholder="Search..." class="hidden md:block bg-gray-100 border border-gray-300 rounded px-2 py-1 outline-none text-sm">
+        <button id="cart-toggle" class="relative bg-sky-100 text-sky-600 rounded px-3 py-2">
+          🛒 <span id="cart-badge" class="absolute -top-2 -right-2 bg-sky-600 text-white text-xs rounded-full px-1.5">0</span>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden border px-3 py-2 rounded">☰</button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-gray-200 px-4 py-3 flex flex-col gap-2">
+      <button class="nav-btn text-left" data-target="home">Home</button>
+      <button class="nav-btn text-left" data-target="shop">Shop</button>
+      <button class="nav-btn text-left" data-target="about">About</button>
+      <button class="nav-btn text-left" data-target="help">Help</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto px-6 py-10">
+
+    <!-- HOME -->
+    <section id="home" class="page-section">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-4 text-gray-900">Explore the Future of Laptops</h2>
+          <p class="text-gray-600 mb-6">At ElevateX, we bring you the best laptops designed for performance, portability, and productivity. Whether for gaming, work, or study, find your perfect match.</p>
+          
+          <!-- FIXED SHOP NOW BUTTON -->
+          <button class="nav-btn bg-sky-600 text-white px-6 py-3 rounded-lg hover:bg-sky-700" data-target="shop">
+            Shop Now
+          </button>
+        </div>
+        <img src="https://via.placeholder.com/800x400?text=ElevateX+Laptops" alt="Laptops" class="rounded-lg shadow">
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="page-section hidden">
+      <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+        <div class="flex gap-2 items-center">
+          <select id="cat-select" class="border border-gray-300 rounded px-3 py-2 text-gray-700">
+            <option value="All">All Categories</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Business">Business</option>
+            <option value="Student">Student</option>
+            <option value="MacBook">MacBook</option>
+            <option value="Ultrabook">Ultrabook</option>
+          </select>
+          <input id="shop-search" placeholder="Search laptops..." class="border border-gray-300 rounded px-3 py-2 text-gray-700 outline-none">
+        </div>
+        <select id="sort-select" class="border border-gray-300 rounded px-3 py-2 text-gray-700">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+        </select>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+      <div id="no-results" class="hidden text-center text-gray-500 mt-10">No products found.</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page-section hidden text-center">
+      <h2 class="text-3xl font-bold mb-4">About ElevateX</h2>
+      <p class="max-w-2xl mx-auto text-gray-600">ElevateX is a concept e-commerce platform focused on delivering the latest in laptop technology. Designed for speed, reliability, and simplicity, it’s a demo of what the future of digital showcases looks like.</p>
+    </section>
+
+    <!-- HELP -->
+    <section id="help" class="page-section hidden text-center">
+      <h2 class="text-3xl font-bold mb-4">Need Help?</h2>
+      <p class="text-gray-600 mb-6">Fill out the form and our team will reach out to assist you.</p>
+      <form class="max-w-md mx-auto text-left">
+        <input type="text" placeholder="Your Name" class="w-full border border-gray-300 rounded p-2 mb-3">
+        <input type="email" placeholder="Your Email" class="w-full border border-gray-300 rounded p-2 mb-3">
+        <textarea placeholder="Your Message" rows="4" class="w-full border border-gray-300 rounded p-2 mb-4"></textarea>
+        <button type="button" class="bg-sky-600 text-white px-5 py-2 rounded hover:bg-sky-700">Submit</button>
+      </form>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="page-section hidden">
+      <h2 class="text-3xl font-bold mb-6 text-center">Your Cart</h2>
+      <div id="cart-items" class="max-w-3xl mx-auto space-y-3"></div>
+      <p id="cart-total" class="text-center text-xl font-semibold mt-4"></p>
+      <div class="text-center mt-6">
+        <button id="checkout" class="bg-sky-600 text-white px-5 py-2 rounded hover:bg-sky-700">Checkout</button>
+        <button id="clear-cart" class="ml-3 border border-gray-400 px-4 py-2 rounded hover:bg-gray-100">Clear Cart</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 text-center py-4 text-gray-500 text-sm">
+    © 2025 ElevateX. All Rights Reserved.
+  </footer>
+
+  <script>
+    const sections = ['home','shop','about','help','cart'];
+    const products = [
+      {name:'ASUS ROG Zephyrus',cat:'Gaming',price:2299},
+      {name:'Dell XPS 15',cat:'Business',price:1899},
+      {name:'MacBook Pro (M3)',cat:'MacBook',price:2499},
+      {name:'HP Spectre x360',cat:'Ultrabook',price:1799},
+      {name:'Acer Swift 5',cat:'Student',price:699},
+      {name:'MSI Titan',cat:'Gaming',price:2699}
+    ];
+    let cart = JSON.parse(localStorage.getItem('elevatex_cart')||'[]');
+
+    const grid=document.getElementById('product-grid'),
+          badge=document.getElementById('cart-badge'),
+          totalEl=document.getElementById('cart-total'),
+          cartItems=document.getElementById('cart-items');
+
+    function showSection(id){
+      sections.forEach(s=>document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if(id==='shop') renderProducts();
+      if(id==='cart') renderCart();
+      window.scrollTo(0,0);
+    }
+
+    function renderProducts(){
+      const cat=document.getElementById('cat-select').value,
+            q=document.getElementById('shop-search').value.toLowerCase(),
+            sort=document.getElementById('sort-select').value;
+      let list=products.filter(p=>(cat==='All'||p.cat===cat)&&p.name.toLowerCase().includes(q));
+      if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+      grid.innerHTML='';
+      if(!list.length){document.getElementById('no-results').classList.remove('hidden');return;}
+      document.getElementById('no-results').classList.add('hidden');
+      list.forEach(p=>{
+        const div=document.createElement('div');
+        div.className='border border-gray-200 rounded-lg p-3 text-center shadow-sm bg-white';
+        div.innerHTML=`
+          <img src="https://via.placeholder.com/250x150?text=${p.name.replaceAll(' ','+')}" class="rounded mb-3 w-full prod-img">
+          <h3 class="font-semibold">${p.name}</h3>
+          <p class="text-sm text-gray-500">${p.cat}</p>
+          <p class="font-bold mt-2 mb-3">$${p.price}</p>
+          <button class="bg-sky-600 text-white px-3 py-1 rounded hover:bg-sky-700">Add to Cart</button>
+        `;
+        div.querySelector('button').onclick=()=>addToCart(p);
+        grid.appendChild(div);
+      });
+    }
+
+    function addToCart(p){
+      const ex=cart.find(i=>i.name===p.name);
+      if(ex) ex.qty++;
+      else cart.push({...p,qty:1});
+      saveCart();
+      alert(`${p.name} added to cart`);
+    }
+
+    function renderCart(){
+      cartItems.innerHTML='';
+      if(!cart.length){cartItems.innerHTML='<p class="text-center text-gray-500">Cart is empty.</p>';totalEl.textContent='';return;}
+      let total=0;
+      cart.forEach((i,idx)=>{
+        const t=i.price*i.qty;total+=t;
+        const div=document.createElement('div');
+        div.className='border border-gray-200 rounded p-3 flex justify-between items-center bg-white';
+        div.innerHTML=`
+          <div>
+            <p class="font-semibold">${i.name}</p>
+            <p class="text-sm text-gray-500">$${i.price} × ${i.qty}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="number" min="1" value="${i.qty}" class="border w-16 text-center rounded" />
+            <button class="text-red-500">🗑</button>
+          </div>
+        `;
+        div.querySelector('input').onchange=e=>{i.qty=parseInt(e.target.value)||1;saveCart();renderCart();};
+        div.querySelector('button').onclick=()=>{cart.splice(idx,1);saveCart();renderCart();};
+        cartItems.appendChild(div);
+      });
+      totalEl.textContent='Total: $'+total.toFixed(2);
+      badge.textContent=cart.reduce((s,i)=>s+i.qty,0);
+    }
+
+    function saveCart(){localStorage.setItem('elevatex_cart',JSON.stringify(cart));badge.textContent=cart.reduce((s,i)=>s+i.qty,0);}
+    document.getElementById('checkout').onclick=()=>{if(!cart.length)return alert('Cart empty');alert('Checkout simulated!');cart=[];saveCart();renderCart();};
+    document.getElementById('clear-cart').onclick=()=>{if(confirm('Clear cart?')){cart=[];saveCart();renderCart();};};
+    document.getElementById('mobile-menu-btn').onclick=()=>document.getElementById('mobile-nav').classList.toggle('hidden');
+    document.getElementById('cart-toggle').onclick=()=>showSection('cart');
+    document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>showSection(b.dataset.target));
+    ['cat-select','shop-search','sort-select'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderProducts));
+    showSection('home');saveCart();
+  </script>
+</body>
+</html>
